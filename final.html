@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@400;1,700&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+          tailwind.config = {
+            darkMode: "class",
+            theme: {
+              extend: {
+                "colors": {
+                        "primary": "#C471ED",
+                        "primary-hover": "#AC4ED3",
+                        "surface": "#fffcf6",
+                        "on-surface": "#383834",
+                        "outline": "#82807c",
+                },
+                "fontFamily": {
+                        "headline": ["Space Grotesk", "sans-serif"],
+                        "body": ["Inter", "sans-serif"],
+                        "accent": ["Playfair Display", "serif"]
+                }
+              },
+            },
+          }
+    </script>
+    <style>
+        :root { --rx: 0deg; --ry: 0deg; }
+        body { font-family: 'Inter', sans-serif; background-color: #fffcf6; color: #383834; overflow-x: hidden; margin: 0; scroll-behavior: smooth; }
+        
+        /* 1. Button Hover Effects */
+        .btn-hover-purple {
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-hover-purple:hover {
+            background-color: #C471ED !important;
+            color: white !important;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(196, 113, 237, 0.3);
+        }
+
+        /* 3. 3D & Parallax Shadow Effects */
+        .parallax-card {
+            transition: transform 0.1s ease-out, box-shadow 0.3s ease;
+            transform-style: preserve-3d;
+            perspective: 1000px;
+        }
+        .parallax-depth {
+            transform: translateZ(50px);
+            text-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        .floating-widget {
+            box-shadow: 20px 20px 60px #d9d7d2, -20px -20px 60px #ffffff;
+            transition: all 0.5s ease;
+        }
+        .floating-widget:hover {
+            transform: translateZ(30px) rotateX(var(--rx)) rotateY(var(--ry));
+            box-shadow: 30px 30px 80px rgba(0,0,0,0.1);
+        }
+
+        /* Essential planetary styles kept intact */
+        .system-container { height: 800px; display: flex; align-items: center; justify-content: center; overflow: visible; perspective: 1200px; background: transparent; }
+        .orbit-path { position: absolute; border: 1px solid rgba(0, 0, 0, 0.08); border-bottom: 0; border-radius: 600px 600px 0 0; width: 600px; height: 300px; top: 50%; left: 50%; transform: translate(-50%, -100%); pointer-events: none;}
+        .orbit-clipper { position: absolute; width: 800px; height: 400px; top: 50%; left: 50%; transform: translate(-50%, -100%); overflow: hidden; pointer-events: none; }
+        .orbit-wrapper-main { position: absolute; width: 600px; height: 600px; top: 100%; left: 50%; transform: translate(-50%, -50%); transform-origin: center center; will-change: transform; }
+        .planet { position: absolute; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1); overflow: hidden; pointer-events: auto; }
+        .planet-students { width: 80px; height: 80px; background: radial-gradient(circle at 30% 30%, #fcf9f3, #e5e2db, #bbb9b4); top: 50%; left: 100%; transform: translate(-50%, -50%); }
+        .planet-universities { width: 100px; height: 100px; background: radial-gradient(circle at 30% 30%, #E1BEE7, #C471ED, #8e43ac); top: 0%; left: 50%; transform: translate(-50%, -50%); }
+        .planet-enterprise { width: 130px; height: 130px; background: radial-gradient(circle at 30% 30%, #656460, #383834, #0e0e0b); top: 50%; left: 0%; transform: translate(-50%, -50%); }
+        .italic-accent { font-family: 'Playfair Display', serif; font-style: italic; color: #C471ED; }
+    </style>
+</head>
+
+<body class="antialiased">
+    <header class="fixed top-0 w-full z-50 bg-[#fffcf6]/90 backdrop-blur-2xl border-b border-outline/10">
+        <nav class="max-w-7xl mx-auto px-8 flex justify-between items-center h-20">
+            <img alt="AntBox Logo" class="h-8 w-auto" src="https://lh3.googleusercontent.com/aida/ADBb0uhktb6p--n5Z12Zze41xRmLNlXaxePBMg1HqNMoXhP9MF0BtY6nCJKJHR3QF7INPCWOGAcj7w64Y-6831H1TOUNCua183RhZBngNuNs6NQwnUDXJE0FMqRZyRgIPQLBj5J2g3BC451XC-xPoHYXBvED-hZ9u-qVHumnsW2bwCCGhNK3LlSVK4uvC3i-GVkcQ6weyl0UJrJcTnwB2304VKMOlNtFu3UOcW43ZfspDDzgVj4GpusuZ4gQU0Lk4wcp8bMg3-m020fwcwc"/>
+            <div class="hidden md:flex items-center gap-12">
+                <a class="text-primary font-bold text-xs uppercase cursor-pointer hover:text-primary" href="#">Home</a>
+                <a class="text-on-surface/80 font-bold text-xs uppercase cursor-pointer transition-colors hover:text-primary" href="#">The Gap</a>
+                <a class="text-on-surface/80 font-bold text-xs uppercase cursor-pointer transition-colors hover:text-primary" href="#">Solution</a>
+                <a class="text-on-surface/80 font-bold text-xs uppercase cursor-pointer transition-colors hover:text-primary" href="#">Academy</a>
+            </div>
+            <button class="bg-primary text-white px-8 py-3 rounded-full font-bold text-xs uppercase tracking-wider btn-hover-purple">Get Started</button>
+        </nav>
+    </header>
+
+    <main>
+        <section class="pt-48 pb-20 px-8">
+            <div class="max-w-7xl mx-auto flex flex-col items-center text-center">
+                <div class="space-y-12" id="hero-text">
+                    <h1 class="font-headline text-6xl md:text-[5.5rem] font-bold tracking-tighter leading-[1.1] parallax-depth">
+                        Potential is everywhere,<br/><span class="italic-accent block mt-2">Readiness isn't.</span>
+                    </h1>
+                    <div class="flex justify-center gap-6">
+                        <button class="bg-primary text-white px-12 py-5 rounded-full font-bold text-lg btn-hover-purple">Initialize Readiness</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="system-container">
+            <div class="central-quote">
+                <h2 class="font-headline text-3xl md:text-5xl font-bold tracking-tighter mb-6">The <span class="text-primary">3 Body</span> Problem</h2>
+                <p class="opacity-70">Universities run on cycles. Students want jobs now. Enterprises need skills yesterday.</p>
+            </div>
+            <div class="orbit-path"></div>
+            <div class="orbit-clipper">
+                <div class="orbit-wrapper-main" id="main-orbit">
+                    <div class="planet planet-students">
+                        <div class="planet-label text-center text-[10px] font-bold uppercase"><span class="material-symbols-outlined block text-xl">person</span>Student</div>
+                    </div>
+                    <div class="planet planet-universities">
+                        <div class="planet-label text-center text-[10px] font-bold uppercase text-white"><span class="material-symbols-outlined block text-2xl">school</span>University</div>
+                    </div>
+                    <div class="planet planet-enterprise">
+                        <div class="planet-label text-center text-[10px] font-bold uppercase text-white"><span class="material-symbols-outlined block text-3xl">corporate_fare</span>Enterprise</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-20 px-8 bg-[#fcf9f3]">
+            <div class="max-w-7xl mx-auto">
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+                    
+                    <div class="md:col-span-8 bg-white rounded-[2.5rem] p-12 floating-widget border border-outline/5 flex flex-col justify-between h-[400px]">
+                        <div>
+                            <span class="text-primary text-xs font-bold uppercase tracking-widest">Precision Framework</span>
+                            <h3 class="text-5xl font-bold mt-4 tracking-tighter">Systematic Readiness<br/>for the Global Gap</h3>
+                        </div>
+                        <div class="flex items-center gap-4 text-primary font-bold">
+                            <span>Explore the framework</span>
+                            <span class="material-symbols-outlined">arrow_forward</span>
+                        </div>
+                    </div>
+
+                    <div class="md:col-span-4 bg-primary rounded-[2.5rem] p-12 text-white flex flex-col justify-between floating-widget h-[400px]">
+                        <span class="material-symbols-outlined text-6xl">trending_up</span>
+                        <div>
+                            <h4 class="text-5xl font-bold mb-2">94% Success</h4>
+                            <p class="text-white/80 text-sm leading-relaxed">In bridging industrial capability gaps through our core readiness engine.</p>
+                        </div>
+                    </div>
+
+                    <div class="md:col-span-4 bg-white rounded-[3rem] p-10 text-center floating-widget border border-outline/5 h-[350px] flex flex-col items-center justify-center">
+                        <div class="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mb-6">
+                            <span class="material-symbols-outlined text-primary text-3xl">hub</span>
+                        </div>
+                        <h4 class="text-2xl font-bold mb-4">Decentralized</h4>
+                        <p class="text-on-surface/60 text-sm">Talent ecosystems distributed across emerging high-growth sectors.</p>
+                    </div>
+
+                    <div class="md:col-span-8 bg-white rounded-[3rem] p-12 floating-widget border border-outline/5 h-[350px] flex justify-between items-center overflow-hidden">
+                        <div class="max-w-md">
+                            <h4 class="text-4xl font-bold mb-6">Human Potential,<br/>Decoded.</h4>
+                            <p class="text-on-surface/60 text-sm mb-8">Our proprietary talent mapping algorithm analyzes over 40 distinct cognitive and professional markers.</p>
+                            <a href="#" class="text-primary font-bold flex items-center gap-2 group">
+                                Explore the mapping <span class="material-symbols-outlined transition-transform group-hover:translate-x-2">arrow_forward</span>
+                            </a>
+                        </div>
+                        <div class="relative hidden lg:block">
+                            <div class="w-48 h-48 rounded-full border-2 border-dashed border-primary/20 animate-spin-slow flex items-center justify-center">
+                                <div class="w-32 h-32 rounded-full border border-primary/10 flex items-center justify-center text-[10px] text-primary/40 uppercase font-black tracking-tighter">Antbox</div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="w-full bg-[#fffcf6] border-t border-outline/10 py-20 px-12">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-10">
+             <p class="text-on-surface-variant/40 text-[10px] font-black uppercase tracking-[0.3em]">© 2026 AntBox. Ethereal Precision Engineering.</p>
+             <div class="flex gap-8">
+                 <button class="bg-primary/10 text-primary px-6 py-2 rounded-full font-bold text-xs btn-hover-purple">Privacy</button>
+                 <button class="bg-primary/10 text-primary px-6 py-2 rounded-full font-bold text-xs btn-hover-purple">Terms</button>
+             </div>
+        </div>
+    </footer>
+
+    <script>
+        const mainOrbit = document.getElementById('main-orbit');
+        const planets = document.querySelectorAll('.planet');
+        const heroText = document.getElementById('hero-text');
+        const widgets = document.querySelectorAll('.floating-widget');
+
+        let currentRotation = 0;
+        let lastScrollY = window.pageYOffset;
+
+        document.addEventListener('mousemove', (e) => {
+            const x = (window.innerWidth / 2 - e.pageX) / 50;
+            const y = (window.innerHeight / 2 - e.pageY) / 50;
+            
+            document.documentElement.style.setProperty('--rx', `${y}deg`);
+            document.documentElement.style.setProperty('--ry', `${-x}deg`);
+            
+            widgets.forEach(w => {
+                w.style.transform = `rotateX(${y}deg) rotateY(${-x}deg)`;
+            });
+        });
+
+        function animate() {
+            const scrollDelta = Math.abs(window.pageYOffset - lastScrollY);
+            const rotationIncrement = 0.3 + (scrollDelta * 0.2); 
+            
+            currentRotation += rotationIncrement;
+            lastScrollY = window.pageYOffset;
+
+            mainOrbit.style.transform = `translate(-50%, -50%) rotate(${currentRotation}deg)`;
+            planets.forEach(planet => {
+                planet.style.transform = `translate(-50%, -50%) rotate(${-currentRotation}deg)`;
+            });
+
+            if (heroText) {
+                heroText.style.opacity = Math.max(0, 1 - (lastScrollY / 600));
+                heroText.style.transform = `translateY(${lastScrollY * 0.4}px)`;
+            }
+
+            requestAnimationFrame(animate);
+        }
+
+        animate();
+    </script>
+</body>
+</html>
